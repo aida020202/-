@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Альтернатива Telegram</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section class="section">
+    <div class="container">
+      <h2>📱 Telegram без PHP</h2>
+      
+      <div style="background: var(--color-bg-card); padding: 2rem; border-radius: var(--radius); margin: 2rem 0;">
+        <h3>Варианты отправки заявок:</h3>
+        
+        <div style="margin: 2rem 0; padding: 1rem; background: #f8f8f8; border-radius: 8px;">
+          <h4>🚀 1. Formspree (рекомендую)</h4>
+          <p>Бесплатный сервис форм, отправляет на email + можно настроить Telegram</p>
+          <ol>
+            <li>Зарегистрируйтесь на <a href="https://formspree.io" target="_blank">formspree.io</a></li>
+            <li>Создайте новую форму</li>
+            <li>Получите код формы и вставьте в сайт</li>
+          </ol>
+        </div>
+        
+        <div style="margin: 2rem 0; padding: 1rem; background: #f8f8f8; border-radius: 8px;">
+          <h4>🌐 2. Загрузить на хостинг с PHP</h4>
+          <p>Любой бесплатный хостинг с поддержкой PHP</p>
+          <ul>
+            <li>000webhost.com</li>
+            <li>hostinger.com</li>
+            <li>beget.ru</li>
+          </ul>
+        </div>
+        
+        <div style="margin: 2rem 0; padding: 1rem; background: #f8f8f8; border-radius: 8px;">
+          <h4>⚡ 3. Webhook сервис</h4>
+          <p>Сервисы которые пересылают формы в Telegram</p>
+          <ul>
+            <li>webhook.site</li>
+            <li>zapier.com</li>
+            <li>make.com</li>
+          </ul>
+        </div>
+      </div>
+      
+      <h3>📧 Временное решение (отправка на email):</h3>
+      <form action="mailto:blissway.capetown@gmail.com" method="post" enctype="text/plain" style="max-width: 500px;">
+        <input type="hidden" name="form_type" value="email">
+        <div style="margin-bottom: 1rem;">
+          <input type="text" name="name" placeholder="Имя" required style="width: 100%; padding: 10px;">
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <input type="tel" name="phone" placeholder="Телефон" required style="width: 100%; padding: 10px;">
+        </div>
+        <button type="submit" class="btn-primary">Отправить через email</button>
+      </form>
+      
+      <p style="margin-top: 2rem; opacity: 0.7;">
+        <small>Это откроет почтовый клиент с готовыми данными для отправки</small>
+      </p>
+      
+      <a href="index.html" class="btn-outline" style="margin-top: 2rem; display: inline-block;">← Вернуться на сайт</a>
+    </div>
+  </section>
+</body>
+</html>

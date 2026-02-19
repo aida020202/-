@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ТУР В КЕЙПТАУН ПО СЕБЕСТОИМОСТИ | BlissWay</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'Ahellya';
+      src: url('assets/Ahellya.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Comfortaa';
+      src: url('assets/Comfortaa.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Ura Bum Bum SP';
+      src: url('assets/UraBumBumSP.otf') format('opentype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Gilroy';
+      src: url('assets/Gilroy-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Gilroy';
+      src: url('assets/Gilroy-Medium.ttf') format('truetype');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Gilroy';
+      src: url('assets/Gilroy-SemiBold.woff2') format('woff2'),
+           url('assets/Gilroy-SemiBold.woff') format('woff'),
+           url('assets/Gilroy-SemiBold.otf') format('opentype');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+  </style>
+</head>
+<body>
+  <!-- Плавающие анимации: самолёт и вертолёт -->
+  <div class="floating-icon plane" aria-hidden="true">✈</div>
+  <div class="floating-icon helicopter" aria-hidden="true">🚁</div>
+
+  <!-- Навигация -->
+  <header class="header">
+    <nav class="nav">
+      <a href="#hero" class="logo">BlissWay</a>
+      <ul class="nav-links">
+        <li><a href="#hero">Главная</a></li>
+        <li><a href="#about">О туре</a></li>
+        <li><a href="#program">Что внутри</a></li>
+        <li><a href="#organizers">Кто мы</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><button type="button" class="nav-link-btn" data-open-contacts>Контакты</button></li>
+        <li><a class="btn-guide" href="guide.html">Гайд по Кейптауну</a></li>
+        <li><button class="btn-primary" data-open-booking>Забронировать</button></li>
+      </ul>
+      <button class="burger" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Мобильные стили для полного экрана -->
+    <style>
+      @media (max-width: 768px) {
+        html, body {
+          overflow-x: hidden !important;
+          width: 100vw !important;
+          max-width: 100vw !important;
+        }
+        
+        .hero {
+          position: relative !important;
+          width: 100vw !important;
+          height: 100vh !important;
+          left: 0 !important;
+          top: 0 !important;
+          right: 0 !important;
+          bottom: 0 !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          max-width: none !important;
+          overflow-x: hidden !important;
+        }
+        
+        .hero-video-wrap {
+          position: absolute !important;
+          width: 100vw !important;
+          height: 100vh !important;
+          left: 0 !important;
+          top: 0 !important;
+          right: 0 !important;
+          bottom: 0 !important;
+          overflow: hidden !important;
+          max-width: none !important;
+        }
+        
+        .hero-video {
+          position: absolute !important;
+          width: 100vw !important;
+          height: 100vh !important;
+          object-fit: cover !important;
+          object-position: center !important;
+          left: 0 !important;
+          top: 0 !important;
+          transform: none !important;
+          min-width: 100vw !important;
+          min-height: 100vh !important;
+          max-width: none !important;
+        }
+        
+        .hero-content {
+          position: relative !important;
+          z-index: 2 !important;
+          padding: 2rem 1rem !important;
+          max-width: none !important;
+          width: 100% !important;
+          margin: 0 !important;
+        }
+        
+        .section {
+          padding-left: 0 !important;
+          padding-right: 0 !important;
+          overflow-x: hidden !important;
+        }
+        
+        .section h2,
+        .section h3,
+        .lead,
+        .section p {
+          max-width: none !important;
+          width: 100% !important;
+          padding-left: 1rem !important;
+          padding-right: 1rem !important;
+        }
+        
+        .day-header {
+          display: block !important;
+          text-align: center !important;
+          margin-bottom: 1rem !important;
+        }
+        
+        .day-num {
+          display: inline-flex !important;
+          align-items: center !important;
+          justify-content: center !important;
+          width: 48px !important;
+          height: 48px !important;
+          border-radius: 999px !important;
+          background-color: var(--color-accent) !important;
+          color: #ffffff !important;
+          font-size: 0.65rem !important;
+          font-weight: 600 !important;
+          letter-spacing: 0.08em !important;
+          white-space: nowrap !important;
+          flex-shrink: 0 !important;
+          margin-bottom: 0.5rem !important;
+        }
+        
+        .day-card h3 {
+          font-family: var(--font-display) !important;
+          font-size: 1.875rem !important;
+          font-weight: 600 !important;
+          text-align: center !important;
+        }
+        
+        .day-card p {
+          max-width: none !important;
+          width: 100% !important;
+          padding: 0 !important;
+          margin: 0 !important;
+          line-height: 1.4 !important;
+          font-size: 1rem !important;
+          color: var(--color-text-muted) !important;
+        }
+        
+        .day-card {
+          max-width: none !important;
+          width: 100% !important;
+          padding: 1rem !important;
+          position: static !important;
+          margin-bottom: 1.5rem !important;
+        }
+        
+        .day-card .container {
+          max-width: none !important;
+          width: 100% !important;
+          padding: 0 !important;
+        }
+        
+        .program .container {
+          max-width: none !important;
+          width: 100% !important;
+          padding: 0 1rem !important;
+        }
+        
+        /* Убираем все ограничения контейнеров */
+        .container {
+          max-width: none !important;
+          width: 100% !important;
+          padding: 0 1rem !important;
+        }
+        
+        .section .container {
+          max-width: none !important;
+          width: 100% !important;
+          padding: 0 1rem !important;
+        }
+        
+        .day-card p {
+          max-width: none !important;
+          width: 100% !important;
+          padding: 0 !important;
+          margin: 0 !important;
+          line-height: 1.4 !important;
+          font-size: 1rem !important;
+          color: var(--color-text-muted) !important;
+        }
+        
+        .days {
+          max-width: none !important;
+          width: 100% !important;
+          padding: 0 !important;
+        }
+        
+        .btn-cta {
+          position: relative !important;
+          margin: 0 auto !important;
+          display: block !important;
+          max-width: 300px !important;
+          width: 100% !important;
+        }
+        
+        .btn-primary {
+          position: relative !important;
+          margin: 1rem auto !important;
+          display: block !important;
+          max-width: 300px !important;
+          width: 100% !important;
+        }
+        
+        .dates-list {
+          margin-bottom: 1rem !important;
+        }
+        
+        /* Мобильное меню */
+        .nav-links {
+          padding: 1rem !important;
+        }
+        
+        .nav-links li {
+          margin-bottom: 0.5rem !important;
+        }
+        
+        .nav-links .btn-primary {
+          position: relative !important;
+          margin: 0.5rem 1rem !important;
+          display: block !important;
+          max-width: 120px !important;
+          width: calc(100% - 2rem) !important;
+          font-size: 0.6rem !important;
+          padding: 0.3rem 0.5rem !important;
+          min-height: auto !important;
+          white-space: nowrap !important;
+        }
+        
+        .nav-links .btn-guide {
+          display: block !important;
+          text-align: center !important;
+          margin: 0.5rem auto !important;
+          max-width: 250px !important;
+          width: calc(100% - 2rem) !important;
+        }
+        
+        /* Авторы вертикально на мобильных */
+        .organizers-grid {
+          grid-template-columns: 1fr !important;
+          gap: 2rem !important;
+        }
+      }
+    </style>
+    <!-- Hero с фоновым видео -->
+    <section id="hero" class="hero" style="position: relative !important; width: 100vw !important; height: 100vh !important; left: 0 !important; top: 0 !important; right: 0 !important; bottom: 0 !important; margin: 0 !important; padding: 0 !important;">
+      <div class="hero-video-wrap" style="position: absolute !important; width: 100vw !important; height: 100vh !important; left: 0 !important; top: 0 !important; right: 0 !important; bottom: 0 !important; overflow: hidden !important;">
+        <video autoplay muted loop playsinline class="hero-video" style="position: absolute !important; width: 100vw !important; height: 100vh !important; object-fit: cover !important; object-position: center !important; left: 0 !important; top: 0 !important; transform: none !important; min-width: 100vw !important; min-height: 100vh !important;">
+          <source src="assets/hero-video.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+      </div>
+      <div class="hero-content" style="position: relative !important; z-index: 2 !important; padding: 2rem !important; max-width: 1200px !important; margin: 0 auto !important;">
+        <h1>ТУР В КЕЙПТАУН ПО СЕБЕСТОИМОСТИ</h1>
+        <p class="hero-subtitle">Природа. Океан. Вино. Свобода. Стиль.</p>
+        <button class="btn-cta" data-open-booking>Забронировать дату</button>
+      </div>
+    </section>
+
+    <!-- Краткое приветствие / описание -->
+    <section id="about" class="section about">
+      <div class="container">
+        <h2>Почему по себестоимости?</h2>
+        <p class="lead">Это наш дебютный тур. Мы уже проехали весь маршрут, нашли лучшие винодельни, договорились с гепардами и выбрали виллу с видом на океан. Всё готово. Осталось одно — отзывы реальных людей, которые покажут, что мы делаем это круто.</p>
+        <p class="lead">Вы платите только фактические расходы, без нашей прибыли. Мы получаем обратную связь и контент для следующих групп. После этого тура цена вырастет — но вы успеете первыми.</p>
+      </div>
+    </section>
+
+    <!-- Программа по дням -->
+    <section id="program" class="section program">
+      <div class="container">
+        <h2>Программа тура по Южной Африке</h2>
+        <div class="days">
+          <article class="day-card" data-day="1">
+            <div class="day-header">
+              <span class="day-num">DAY 1</span>
+              <h3>Добро пожаловать в Кейптаун 🇿🇦</h3>
+            </div>
+            <p>Встретим вас прямо в аэропорту — с бокалом вина, потому что такое путешествие заслуживает правильного начала. Трансфер до виллы, багаж в сторону, на столе закуски и напитки — особенно актуально после долгого перелёта.</p>
+            <p>Когда соберётся вся компания — приветственный ужин с вином за наш счёт. Познакомимся поближе, за столом разберём маршрут на все 7 дней и ответим на вопросы.</p>
+            <p>Впереди насыщенная неделя — сегодня просто набираемся сил.</p>
+            <div class="day-photos">
+              <div class="day-photo" style="background-image: url('assets/day1-1.jpg'); background-size: cover; background-position: center;"></div>
+              <div class="day-photo" style="background-image: url('assets/day1-2-new.jpg'); background-size: cover; background-position: center;"></div>
+            </div>
+          </article>
+          
+          <article class="day-card" data-day="2">
+            <div class="day-header">
+              <span class="day-num">DAY 2</span>
+              <h3>Первый полноценный день — и сразу в сердце города 🌈</h3>
+            </div>
+            <p>Начинаем с Бо-Каапа: квартал разноцветных домиков, узкие улочки и атмосфера, которая просится на фото. Один из самых узнаваемых уголков Кейптауна — и лучшее начало знакомства с городом.</p>
+            <p>Дальше — набережная V&A Waterfront. Котики на пирсе, виды на Столовую гору, история Роббен-Айленда у причала, откуда уходили корабли к Нельсону Манделе. Гуляем, смотрим, фотографируемся — и садимся на обед.</p>
+            <p>После — подъём на Signal Hill. Панорама Кейптауна и Атлантического океана с одной из лучших смотровых точек города. Можно просто стоять и молчать — вид сам всё скажет.</p>
+            <p>Завершаем день на винодельне в предгорьях — дегустация местных вин, прогулка по территории и тот самый темп, когда никуда не надо торопиться. А вечером — ужин в городе. Насыщенно, но без спешки. Именно так и должен начинаться Кейптаун.</p>
+            <div class="day-photos">
+              <div class="day-photo" style="background-image: url('assets/day2-1.jpg'); background-size: cover; background-position: center;"></div>
+              <div class="day-photo" style="background-image: url('assets/day2-2.jpg'); background-size: cover; background-position: center;"></div>
+            </div>
+          </article>
+
+          <article class="day-card" data-day="3">
+            <div class="day-header">
+              <span class="day-num">DAY 3</span>
+              <h3>С высоты птичьего полета 🦅</h3>
+            </div>
+            <p>Утро начинается со Столовой горы — на канатной дороге поднимаемся на вершину одного из символов Кейптауна. Наверху открывается панорама, которую сложно описать словами: город, океан и горизонт во все стороны. Гуляем, дышим, фотографируемся. Может повезет встретиться лицом к лицу с географической облачностью.</p>
+            <p>После спуска — рынок Oranjezicht. Местная еда, цветы, свежие продукты, живая атмосфера района. Здесь обедаем и просто впитываем город таким, какой он есть — без туристического глянца.</p>
+            <p>Дальше неспешно перебираемся на набережную V&A Waterfront: кофе, прогулка или просто посидеть у воды — у каждого по-своему.</p>
+            <p>А в 17:00 — выходим в океан. Яхта, Столовая бухта, закат над Кейптауном и два бокала вина в руках. По пути нередко встречаются дельфины и тюлени — так что держите камеры наготове. Завершаем день ужином с видом на воду. Лучшей точки для финала не придумаешь.</p>
+            <div class="day-photos">
+              <div class="day-photo" style="background-image: url('assets/day3-1.jpg?v=1'); background-size: cover; background-position: center;"></div>
+              <div class="day-photo" style="background-image: url('assets/day3-2.jpg'); background-size: cover; background-position: center;"></div>
+            </div>
+          </article>
+
+          <article class="day-card" data-day="4">
+            <div class="day-header">
+              <span class="day-num">DAY 4</span>
+              <h3>Выпьем и постучим 🍷🥁</h3>
+            </div>
+            <p>Едем в винный регион — горы, виноградники и воздух, который сам по себе уже удовольствие. В программе две винодельни: каждая со своим характером, своей историей и своими бокалами. Дегустации, прогулки по территории, виды на горные хребты — и никакой спешки. Здесь важно замедлиться и просто получать удовольствие.</p>
+            <p>Днем у Вас будет несколько часов на отдых, который Вы можете посветить разным занятиям: отдых на вилле, полет на вертолете, покупка сувениров.</p>
+            <p>А вечером — совсем другая энергия. Мастер-класс по игре на африканских барабанах: ритм, который чувствуешь всем телом, и та самая связь с континентом, которую не объяснишь словами. После — ужин.</p>
+            <p>День, в котором всё на своём месте: утром тишина виноградников, вечером живой ритм Африки.</p>
+            <div class="day-photos">
+              <div class="day-photo" style="background-image: url('assets/day4-1.jpg'); background-size: cover; background-position: center;"></div>
+              <div class="day-photo" style="background-image: url('assets/day4-2.jpg'); background-size: cover; background-position: center;"></div>
+            </div>
+          </article>
+
+          <article class="day-card" data-day="5">
+            <div class="day-header">
+              <span class="day-num">DAY 5</span>
+              <h3>Пингвины, горы, серпантин 🐧⛰️</h3>
+            </div>
+            <p>Утром едем на пляж Болдерс — место, где африканские пингвины живут прямо на берегу, среди валунов. Можно подойти совсем близко, понаблюдать, и может даже поплавать!</p>
+            <p>После обеда — Мыс Доброй Надежды. Крайняя точка континента, где встречаются два океана. Место с особой энергетикой: скалы, ветер, бесконечная вода и ощущение, что дальше — только открытый мир.</p>
+            <p>На обратном пути заезжаем на Chapman's Peak Road — одну из красивейших дорог на планете. Серпантин вдоль скал над Атлантическим океаном, остановка с видом, бокал вина в руках и закатное небо над водой. Такие моменты не планируются — они просто случаются. Завершаем день ужином. После такого дня он заслужен как никогда.</p>
+            <div class="day-photos">
+              <div class="day-photo" style="background-image: url('assets/day5-1.jpg'); background-size: cover; background-position: center;"></div>
+              <div class="day-photo" style="background-image: url('assets/day5-2.jpg'); background-size: cover; background-position: center;"></div>
+            </div>
+          </article>
+
+          <article class="day-card" data-day="6">
+            <div class="day-header">
+              <span class="day-num">DAY 6</span>
+              <h3>Погладим хищника, а затем переведем дух на красивой винодельне 🐆🍇</h3>
+            </div>
+            <p>Утром едем в питомник гепардов Корнелскоп. Оказаться в паре метров от самого быстрого животного на планете — опыт, который невозможно подготовить словами. Грация, сила и взгляд, который пронизывает насквозь. Это те моменты, ради которых стоит проехать две с половиной тысячи километров от дома.</p>
+            <p>После гепардов отправимся на винодельню. Виноградники у подножия гор, дегустация местных вин и плато с закусками. Здесь можно выдохнуть, обсудить увиденное за бокалом и просто насладиться тем, как хорошо устроен этот мир: утром дикая Африка, днём — цивилизация с лучших её сторон.</p>
+            <p>Возвращаемся в город к вечеру, и дальше — на ваш выбор. Кто-то захочет отдохнуть на вилле после насыщенного дня, кто-то поедет за сувенирами на набережную, кто-то выберет лёгкий ужин в городе. Вечер свободный — делайте то, что хочется именно вам.</p>
+            <p>После такого дня каждый найдёт свой способ переварить впечатления.</p>
+            <div class="day-photos">
+              <div class="day-photo" style="background-image: url('assets/day6-1.jpg'); background-size: cover; background-position: center;"></div>
+              <div class="day-photo" style="background-image: url('assets/day6-2.jpg'); background-size: cover; background-position: center;"></div>
+            </div>
+          </article>
+
+          <article class="day-card" data-day="7">
+            <div class="day-header">
+              <span class="day-num">DAY 7</span>
+              <h3>От виноградников к саванне 🍷🦁</h3>
+            </div>
+            <p>Начинаем с винодельни — дегустация, прогулка по территории и полноценный обед среди виноградников. Здесь важно поесть хорошо — впереди самая захватывающая часть дня.</p>
+            <p>После обеда уезжаем в африканскую саванну. Сафари — это не зоопарк и не парк аттракционов. Это живая Африка: приветственные напитки на природе, а затем три часа в открытом джипе среди диких животных. Встретим знаменитую африканскую пятерку: слоны, носороги, буйволы, львы, леопарды, жирафы, зебры, антилопы. Природа здесь живёт по своим правилам, и это именно то, что делает сафари незабываемым.</p>
+            <p>Возвращаемся в город и завершаем день ужином в одном из лучших ресторанов — потому что после такого дня хочется именно этого....</p>
+            <div class="day-photos">
+              <div class="day-photo" style="background-image: url('assets/day7-1.jpg'); background-size: cover; background-position: center;"></div>
+              <div class="day-photo" style="background-image: url('assets/day7-2.jpg'); background-size: cover; background-position: center;"></div>
+            </div>
+          </article>
+
+          <article class="day-card" data-day="8">
+            <div class="day-header">
+              <span class="day-num">DAY 8</span>
+              <h3>До новых встреч 👋</h3>
+            </div>
+            <p>Мы рядом до самого конца: поможем с багажом, организуем трансфер в аэропорт и подскажем, куда зайти, если захочется провести последние часы в городе с толком.</p>
+            <p>Если есть желание — рекомендуем остаться на день без программы. Просто переварить всё, что было. Погулять без маршрута, посидеть с кофе у океана, выдохнуть. Поздний чекаут возможен до 14:00–16:00 без доплаты, или можно продлить виллу ещё на сутки.</p>
+            <p>И да — Южная Африка страна свободная во многих смыслах. Если захотите познакомиться с местной расслабляющей культурой, мы знаем правильные места и всё покажем. 🌿</p>
+            <p>Мы не просто провожаем — мы завершаем путешествие красиво. А впереди ещё целый мир, который мы с удовольствием покажем в нашем стиле и в лучшей компании. До новых встреч.</p>
+            <div class="day-photos">
+              <div class="day-photo" style="background-image: url('assets/day8-1.jpg'); background-size: cover; background-position: center;"></div>
+              <div class="day-photo" style="background-image: url('assets/day8-2.jpg'); background-size: cover; background-position: center;"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Свободные даты (карточки или список) -->
+    <section class="section dates">
+      <div class="container">
+        <h2>Свободные даты</h2>
+        <ul class="dates-list">
+          <li><span>15 — 22 Апреля 2026</span> <span class="badge">осталось 5 мест</span></li>
+        </ul>
+        <button class="btn-primary" data-open-booking>Забронировать дату</button>
+      </div>
+    </section>
+
+    <!-- Краткое приветствие / описание -->
+    <section id="about" class="section about">
+      <div class="container">
+        <h2>Увидимся на краю света, в Кейптауне!</h2>
+        <p class="lead">Это не просто тур — это место, где начинается новая глава. Я сделал предложение на вершине Столовой горы. На фоне океана и города, который лежит у твоих ног, слова звучат по-настоящему.</p>
+        <p class="lead">Именно такие моменты мы создаём в этом путешествии.</p>
+        <p class="lead">Встретим Вас в аэропорту с бокалом вина и отвезем на виллу — дальше только красивые кадры: разноцветный Бо-Кааап, закат на катамаране, пингвины на Болдерс, Мыс Доброй Надежды, винодельни Стелленбош и настоящее сафари.</p>
+        <p class="lead">Кейптаун раскрывается без спешки, но с характером. Это неделя, после которой изменится жизнь.</p>
+      </div>
+    </section>
+
+    <!-- Стоимость и что включено -->
+    <section class="section pricing">
+      <div class="container">
+        <h2>Что включено в стоимость</h2>
+        <div class="pricing-content">
+          <div class="pricing-column">
+            <h3>Что включено</h3>
+            <ul class="included-list">
+              <li>Проживание с завтраками</li>
+              <li>Транспорт по всему маршруту, начиная с аэропорта</li>
+              <li>Съёмка фото и видео контента</li>
+              <li>Входные билеты на все локации по программе</li>
+              <li>Винные дегустации 2 шт</li>
+              <li>Сафари-тур с напитками</li>
+              <li>Круиз</li>
+              <li>Мастер-класс по игре на африканских барабанах</li>
+              <li>Полное сопровождение / организация всех активностей</li>
+              <li>Вода / снеки в автомобилях</li>
+              <li>Любые консультации и помощь по нахождению в ЮАР</li>
+            </ul>
+          </div>
+          <div class="pricing-column">
+            <h3>Что не включено</h3>
+            <ul class="excluded-list">
+              <li>Авиабилеты (при необходимости поможем Вам найти лучшие билеты)</li>
+              <li>Питание (обеды и ужины)</li>
+              <li>Чаевые</li>
+            </ul>
+            <div class="price-box">
+              <p class="price">
+                <span class="price-old">250 000 ₽</span>
+                <span class="price-current">150 000 ₽</span>
+              </p>
+              <p class="price-caption">за человека при бронировании сейчас</p>
+              <button class="btn-primary" data-open-booking>Забронировать тур</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Организаторы -->
+    <section id="organizers" class="section organizers">
+      <div class="container">
+        <h2>Авторы путешествия</h2>
+        <div class="organizers-grid">
+          <div class="organizer-card">
+            <div class="organizer-photo">
+              <img src="assets/alisa-photo.png" alt="Алиса" class="organizer-img round-image">
+            </div>
+            <h3>Алиса</h3>
+            <p>Момент живет в фотографии, можно я Вас сфоткаю?<br><br>
+Составила такой маршрут, что никто не останется равнодушным. Наш дом - Ваш дом. Поделюсь своей энергией и сделаю Ваше пребывание у нас самым уютным и комфортным.<br><br>
+Возьму на себя фотографии и видео, которые Вы будете показывать своим родителям и друзьям много лет.</p>
+          </div>
+          <div class="organizer-card">
+            <div class="organizer-photo">
+              <img src="assets/neil-photo.png" alt="Наиль" class="organizer-img round-image">
+            </div>
+            <h3>Наиль</h3>
+            <p>Покорил множество стран, но из Кейпа уехать не смог.<br><br>
+Давайте так — я буду Вас бережно возить по самым красивым местам Кейптауна, веселить, а Вы, мои дорогие, расслабитесь, будете отдыхать, пить и наслаждаться жизнью, иначе мне придется напоить Вас вином до состояния «А может&nbsp;переехать сюда?»<br><br>
+Влюбился в ЮАР сам — влюблю и Вас!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section faq">
+      <div class="container">
+        <h2>Частые вопросы</h2>
+        <div class="faq-columns">
+          <div class="faq-column">
+            <div class="accordion-item">
+              <button class="accordion-trigger">Нужна ли виза в ЮАР?</button>
+              <div class="accordion-content"><p>Граждане России могут въезжать без визы. Гражданам Беларуси, Украины и Казахстана необходимо оформление визы. Если у вас гражданство другой страны или нужна помощь в поиске визового агента — свяжитесь с нами, поможем с информацией и контактами.</p></div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger">Нужно оплачивать всю сумму сразу?</button>
+              <div class="accordion-content"><p>Полная оплата не требуется. Для бронирования места достаточно внести предоплату 50% на человека.</p></div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger">Безопасно ли в ЮАР?</button>
+              <div class="accordion-content"><p>Да, безопасно. Кейптаун — современный город с европейским влиянием благодаря колониальному прошлому. Здесь проживает много европейцев, что создает комфортную городскую среду. Конечно, есть неблагополучные районы, но наши маршруты проходят только по безопасным локациям.</p></div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger">Какая в ЮАР погода и что брать с собой?</button>
+              <div class="accordion-content"><p>Самый теплый период — с конца октября по май, в пик лета (ноябрь-февраль) температура достигает 30-35°C. В остальные месяцы держится 22-25°C. Океан прогревается до 20°C, температура может колебаться из-за течений. С мая по сентябрь наступает местная осень и зима. Погода переменчива в течение дня, поэтому рекомендуем многослойную одежду. Помните, что в южном полушарии сезоны противоположны нашим — декабрь-апрель это лето.</p></div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger">Какую одежду брать с собой?</button>
+              <div class="accordion-content"><p>Обязательно возьмите ветрозащитную куртку — она понадобится в любой сезон из-за океанского ветра. Погода может несколько раз меняться за день, поэтому лучший вариант — одежда, которую легко надеть или снять. Список вещей: удобная обувь, теплая кофта, солнцезащитные очки, купальные принадлежности, солнцезащитный крем SPF50, легкая одежда, личная аптечка.</p></div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger">Как добраться до ЮАР? Какие авиакомпании летают из России?</button>
+              <div class="accordion-content"><p>Мы организуем встречу в аэропорту Кейптауна. Из России есть рейсы следующих авиакомпаний: Qatar, Turkish Airlines, Emirates, Ethiopian Airlines. Egypt Air выполняет полеты в Йоханнесбург. Рекомендуем бронировать билеты на официальных сайтах авиакомпаний или через агрегаторы типа Aviasales. При необходимости помощи в выборе рейса — обращайтесь, подскажем оптимальные варианты.</p></div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger">Какое жилье будет предоставлено?</button>
+              <div class="accordion-content"><p>Мы подбираем жилье, ориентируясь на расположение в хороших районах и высокие оценки на Booking или Airbnb. Размещение в виллах, таунхаусах или апартаментах уровня 4-5 звезд. Цена рассчитана на двоих в номере. Для одиночного размещения возможен подбор отдельного варианта на всех локациях с соответствующей доплатой.</p></div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger">Сколько человек в группе?</button>
+              <div class="accordion-content"><p>В групповых турах — до 8 человек. Индивидуальные туры — от 1-2 участников.</p></div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger">Сколько денег нужно брать с собой? Какая валюта?</button>
+              <div class="accordion-content"><p>Советуем взять наличные доллары или евро для обмена на местную валюту — южноафриканский рэнд. Обратите внимание: купюры, выпущенные до 2010 года, могут не принять или обменять по невыгодному курсу. Берите новые банкноты. Карты UnionPay частично работают в магазинах и банкоматах, но принимаются не везде — наличные обязательны. На личные расходы (напитки, сувениры, питание вне программы) закладывайте минимум 500-600$. Перед поездкой вышлем информацию о дополнительных активностях для планирования бюджета.</p></div>
+            </div>
+          </div>
+          <div class="faq-column">
+            <div class="accordion-item">
+              <button class="accordion-trigger">Можно ли поехать в тур одному? Если поеду одна, то с кем я буду жить?</button>
+              <div class="accordion-content"><p>Да, многие едут самостоятельно. В наших группах будут собираться общительные люди, которые часто находят новых друзей в путешествии. Это отличный формат для тех, кто хочет путешествовать, но не может взять с собой компанию.</p></div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger">Как дела с мобильным интернетом?</button>
+              <div class="accordion-content"><p>По запросу приобретем местные SIM-карты. Покрытие интернета хорошее повсеместно, можно без проблем делиться фото и видео в соцсетях.</p></div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger">Подойдет ли мне тур, если я веган/вегетарианец?</button>
+              <div class="accordion-content"><p>Да, большинство ресторанов предлагают вегетарианское и веганское меню.</p></div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger">Подойдет ли мне тур, если я не пью алкоголь?</button>
+              <div class="accordion-content"><p>Конечно. Винодельческие хозяйства ЮАР интересны не только дегустациями, но и высокой кухней и живописными видами. Употребление алкоголя не является обязательным. Главное, чтобы вам было комфортно в такой обстановке.</p></div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger">Необходим ли ПЦР тест, прививки и страховка для посещения ЮАР?</button>
+              <div class="accordion-content"><p>Никаких обязательных медицинских требований нет. Вы можете по желанию сделать тесты или прививки для себя. Медицинскую страховку рекомендуем оформить — можем дать контакты проверенных компаний.</p></div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger">Когда необходимо прилететь в Кейптаун?</button>
+              <div class="accordion-content"><p>Оптимально прилететь за 1-2 дня до начала, но можно и в день старта — программа учитывает встречу участников. Если планируете приехать раньше или задержаться после тура — подскажем, в каких районах лучше остановиться и что посмотреть.</p></div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger">Возможна ли организация тура в другие даты?</button>
+              <div class="accordion-content"><p>Да, мы организуем индивидуальные туры для вас и вашей компании в удобные даты. Свяжитесь с нами для обсуждения.</p></div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger">Как там с болезнями?</button>
+              <div class="accordion-content"><p>Мы отслеживаем эпидемиологическую ситуацию. Перед выездом вы получите памятку с рекомендациями по безопасному путешествию и простыми правилами профилактики местных заболеваний.</p></div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger">Возможны ли изменения в программе?</button>
+              <div class="accordion-content"><p>Программа включает активности, зависящие от погодных условий, поэтому возможны корректировки. Все изменения обсуждаются заранее, предлагаются альтернативные варианты.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contacts" class="section contacts">
+      <div class="container">
+        <h2>Контакты</h2>
+        <p>Напишите нам в удобный мессенджер:</p>
+        <div class="contacts-icons">
+          <a href="https://www.instagram.com/blissway.tours/" target="_blank" rel="noreferrer" class="contact-icon contact-icon--insta" aria-label="Instagram">
+            <img src="assets/instagram-5afd4de2-29d8-48af-b626-cc56b669c36f.png" alt="Instagram" class="contact-icon-img">
+          </a>
+          <a href="https://t.me/Neil_bliss" target="_blank" rel="noreferrer" class="contact-icon contact-icon--tg" aria-label="Telegram">
+            <img src="assets/telegram-854b7f7c-1931-4d65-a790-6172a9df586c.png" alt="Telegram" class="contact-icon-img">
+          </a>
+          <a href="https://wa.me/79172520812" target="_blank" rel="noreferrer" class="contact-icon contact-icon--wa" aria-label="WhatsApp">
+            <img src="assets/whatsapp-813fdb7c-8ee9-433f-9282-3b736379e848.png" alt="WhatsApp" class="contact-icon-img">
+          </a>
+        </div>
+        <button class="btn-primary" data-open-booking>Оставить заявку</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2025 BlissWay. <a href="privacy.html" target="_blank">Политика конфиденциальности</a></p>
+      <button class="btn-primary mt-2" data-open-booking>Забронировать тур</button>
+    </div>
+  </footer>
+
+  <!-- Модалка: Быстрые контакты -->
+  <div id="contacts-modal" class="modal modal-hidden">
+    <div class="modal-inner contacts-modal">
+      <button type="button" class="modal-close" aria-label="Закрыть">&times;</button>
+      <h2>Свяжитесь с нами</h2>
+      <div class="contacts-icons">
+        <a href="https://www.instagram.com/blissway.tours/" target="_blank" rel="noreferrer" class="contact-icon contact-icon--insta" aria-label="Instagram">
+          <img src="assets/instagram-5afd4de2-29d8-48af-b626-cc56b669c36f.png" alt="Instagram" class="contact-icon-img">
+        </a>
+        <a href="https://t.me/Neil_bliss" target="_blank" rel="noreferrer" class="contact-icon contact-icon--tg" aria-label="Telegram">
+          <img src="assets/telegram-854b7f7c-1931-4d65-a790-6172a9df586c.png" alt="Telegram" class="contact-icon-img">
+        </a>
+        <a href="https://wa.me/79172520812" target="_blank" rel="noreferrer" class="contact-icon contact-icon--wa" aria-label="WhatsApp">
+          <img src="assets/whatsapp-813fdb7c-8ee9-433f-9282-3b736379e848.png" alt="WhatsApp" class="contact-icon-img">
+        </a>
+        <a href="#" class="contact-icon contact-icon--max" aria-label="MAX">
+          <img src="assets/max-messenger-black-on-white-icon-ffdbfcb5-1634-4d97-92f3-c823be48c993.png" alt="MAX" class="contact-icon-img contact-icon-img--max">
+        </a>
+      </div>
+      <p class="modal-hint">Ответим Вам в ближайшее время.</p>
+    </div>
+  </div>
+
+  <!-- Модалка: Гайд по Кейптауну -->
+  <div id="guide-modal" class="modal modal-hidden">
+    <div class="modal-inner">
+      <button type="button" class="modal-close" aria-label="Закрыть">&times;</button>
+      <h2>Гайд по Кейптауну</h2>
+      <div class="guide-content">
+        <p>[Секции: еда, безопасность, транспорт, что взять с собой и т.д. — placeholder. Вы пришлёте текст позже.]</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка: Форма бронирования -->
+  <div id="booking-modal" class="modal modal-hidden">
+    <div class="modal-inner">
+      <button type="button" class="modal-close" aria-label="Закрыть">&times;</button>
+      <h2>Забронировать тур</h2>
+      <form class="form-booking" action="https://formspree.io/f/xeelkvjy" method="POST">
+          <input type="hidden" name="form_type" value="booking">
+          <input type="text" name="name" placeholder="Ваше имя *" required>
+          <input type="tel" name="phone" placeholder="Телефон *" required>
+        <label class="checkbox">
+          <input type="checkbox" name="privacy" required>
+          <span>Я согласен с <a href="privacy.html" target="_blank">политикой конфиденциальности</a></span>
+        </label>
+        <button type="submit" class="btn-primary">Отправить заявку</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Модалка: Получить презентацию (опционально) -->
+  <div id="quiz-modal" class="modal modal-hidden">
+    <div class="modal-inner modal-quiz">
+      <button type="button" class="modal-close" aria-label="Закрыть">&times;</button>
+      <h2>Получить презентацию</h2>
+      <p class="modal-hint">Оставьте контакты — вышлем PDF с маршрутом и чек-листом. По желанию.</p>
+      <form class="form-presentation" id="presentation-form" action="https://formspree.io/f/xeelkvjy" method="POST">
+          <input type="hidden" name="form_type" value="presentation">
+          <input type="text" name="name" placeholder="Ваше имя">
+          <input type="tel" name="phone" placeholder="Телефон">
+        <label class="checkbox">
+          <input type="checkbox" name="privacy">
+          <span>Я согласен с <a href="privacy.html" target="_blank">политикой конфиденциальности</a></span>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline modal-close">Закрыть</button>
+          <button type="submit" class="btn-primary">Получить презентацию</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

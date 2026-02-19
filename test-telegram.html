@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тест Telegram</title>
+</head>
+<body>
+  <h2>Тест отправки в Telegram</h2>
+  
+  <form action="send-telegram.php" method="POST" style="max-width: 400px; padding: 20px;">
+    <input type="hidden" name="form_type" value="test">
+    <div style="margin-bottom: 15px;">
+      <label>Имя:</label><br>
+      <input type="text" name="name" required style="width: 100%; padding: 8px;">
+    </div>
+    <div style="margin-bottom: 15px;">
+      <label>Телефон:</label><br>
+      <input type="tel" name="phone" required style="width: 100%; padding: 8px;">
+    </div>
+    <button type="submit" style="padding: 10px 20px; background: #6b4423; color: white; border: none; cursor: pointer;">
+      Отправить тест
+    </button>
+  </form>
+  
+  <div id="result" style="margin-top: 20px; padding: 15px; background: #f0f0f0;"></div>
+  
+  <script>
+    document.querySelector('form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const formData = new FormData(e.target);
+      const resultDiv = document.getElementById('result');
+      
+      resultDiv.innerHTML = 'Отправка...';
+      
+      try {
+        const response = await fetch('send-telegram.php', {
+          method: 'POST',
+          body: formData
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+          resultDiv.innerHTML = '<h3 style="color: green;">✅ Успешно отправлено!</h3><pre>' + JSON.stringify(result, null, 2) + '</pre>';
+          e.target.reset();
+        } else {
+          resultDiv.innerHTML = '<h3 style="color: red;">❌ Ошибка:</h3><pre>' + JSON.stringify(result, null, 2) + '</pre>';
+        }
+        
+      } catch (error) {
+        resultDiv.innerHTML = '<h3 style="color: red;">❌ Ошибка сети:</h3><pre>' + error.message + '</pre>';
+      }
+    });
+  </script>
+</body>
+</html>

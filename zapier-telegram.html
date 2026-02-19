@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Telegram через Zapier</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section class="section">
+    <div class="container">
+      <h2>🤖 Настройка Telegram через Zapier</h2>
+      
+      <div style="background: var(--color-bg-card); padding: 2rem; border-radius: var(--radius); margin: 2rem 0;">
+        <h3>📋 Пошаговая инструкция:</h3>
+        
+        <div style="margin: 2rem 0; padding: 1.5rem; background: #f8f8f8; border-radius: 8px; border-left: 4px solid var(--color-grunge-brown);">
+          <h4>Шаг 1: Создайте Telegram бота</h4>
+          <ol>
+            <li>Найдите @BotFather в Telegram</li>
+            <li>Отправьте /newbot</li>
+            <li>Назовите "BlissWay Forms"</li>
+            <li>Получите токен (сохраните его)</li>
+          </ol>
+        </div>
+        
+        <div style="margin: 2rem 0; padding: 1.5rem; background: #f8f8f8; border-radius: 8px; border-left: 4px solid var(--color-grunge-green);">
+          <h4>Шаг 2: Настройте Zapier</h4>
+          <ol>
+            <li>Зарегистрируйтесь на <a href="https://zapier.com" target="_blank">zapier.com</a></li>
+            <li>Создайте новый "Zap"</li>
+            <li>Trigger: "Webhooks by Zapier" → "Catch Hook"</li>
+            <li>Скопируйте webhook URL</li>
+            <li>Action: "Telegram Bot" → "Send Message"</li>
+            <li>Подключите вашего бота с токеном</li>
+            <li>Настройте сообщение с полями: name, phone, form_type</li>
+          </ol>
+        </div>
+        
+        <div style="margin: 2rem 0; padding: 1.5rem; background: #f8f8f8; border-radius: 8px; border-left: 4px solid var(--color-grunge-brown);">
+          <h4>Шаг 3: Обновите формы сайта</h4>
+          <p>Замените action в формах на webhook URL из Zapier:</p>
+          <code style="background: #333; color: #fff; padding: 10px; display: block; border-radius: 4px;">
+            action="ВАШ_WEBHOOK_URL_ИЗ_ZAPIER"
+          </code>
+        </div>
+      </div>
+      
+      <div style="background: #e8f5e8; padding: 1.5rem; border-radius: 8px; margin: 2rem 0;">
+        <h3>✅ Готово! Теперь заявки будут приходить в Telegram</h3>
+        <p>Каждая заполненная форма будет мгновенно отправляться в ваш Telegram через Zapier.</p>
+      </div>
+      
+      <h3>🎯 Альтернатива: Make.com (бесплатнее)</h3>
+      <p>Если Zapier платный, используйте <a href="https://make.com" target="_blank">Make.com</a> - там больше бесплатных операций.</p>
+      
+      <a href="index.html" class="btn-outline" style="margin-top: 2rem; display: inline-block;">← Вернуться на сайт</a>
+    </div>
+  </section>
+</body>
+</html>
